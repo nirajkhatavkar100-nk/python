@@ -9,7 +9,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/classmate59/docker_jin_python.git'
+                    url: 'https://github.com/nirajkhatavkar100-nk/python.git'
             }
         }
 
