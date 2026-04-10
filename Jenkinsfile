@@ -2,19 +2,14 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "hello-world-python:${env.BUILD_NUMBER}"
+        DOCKER_IMAGE = 'hello-world-python:latest' // docker image name
     }
 
     stages {
         stage('Checkout') {
             steps {
-                git url: 'https://github.com/nirajkhatavkar100-nk/jenkins_docker_python.git'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                sh 'python3 --version'
+                git branch: 'main',
+                    url: 'https://github.com/classmate59/docker_jin_python.git'
             }
         }
 
@@ -24,31 +19,25 @@ pipeline {
                     if (fileExists('Dockerfile')) {
                         sh "docker build -t ${env.DOCKER_IMAGE} ."
                     } else {
-                        error "Dockerfile not found!"
+                        error "Dockerfile not found in the workspace. Please create one for your python application."
                     }
                 }
             }
         }
 
-        stage('Docker Run') {
+        stage('Docker Run (Optional)') {
             steps {
                 sh "docker run --rm ${env.DOCKER_IMAGE}"
-            }
-        }
-
-        stage('Cleanup') {
-            steps {
-                sh "docker system prune -f"
             }
         }
     }
 
     post {
         success {
-            echo 'Build succeeded'
+            echo 'Success'
         }
         failure {
-            echo 'Build failed'
+            echo 'Failure'
         }
     }
 }
